@@ -267,3 +267,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 .footer__kaizen { flex-basis: 100%; text-align: center; padding-top: 6px; }
 .footer__kaizen a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .footer__kaizen a:hover { opacity: .8; }
+
+/* clientes: la última fila queda centrada aunque no esté completa */
+.clientes { --n: 7; --g: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 32px var(--g); }
+.clientes li { flex: 0 0 calc((100% - var(--g) * (var(--n) - 1)) / var(--n) - .1px); height: 64px; }
+@media (max-width: 1100px) { .clientes { --n: 5; } }
+@media (max-width: 760px) { .clientes { --n: 3; --g: 22px; gap: 24px var(--g); } .clientes li { height: 50px; } .cat__txt strong { overflow-wrap: break-word; hyphens: auto; } }
