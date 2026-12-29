@@ -12,6 +12,14 @@ menu.addEventListener('click', (e) => {
   if (e.target.closest('a')) { burger.setAttribute('aria-expanded', 'false'); menu.classList.remove('is-open'); }
 });
 
+// el menú del celular también se cierra con Escape, tocando afuera o al bajar
+const cerrarMenu = () => { burger.setAttribute('aria-expanded', 'false'); menu.classList.remove('is-open'); };
+let alturaAbierto = 0;
+burger.addEventListener('click', () => { alturaAbierto = scrollY; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('is-open')) { cerrarMenu(); burger.focus(); } });
+document.addEventListener('click', (e) => { if (!menu.contains(e.target) && !burger.contains(e.target)) cerrarMenu(); });
+addEventListener('scroll', () => { if (menu.classList.contains('is-open') && Math.abs(scrollY - alturaAbierto) > 60) cerrarMenu(); }, { passive: true });
+
 // el formulario arma un mail a ventas
 const form = document.getElementById('form-cotizar');
 form.addEventListener('submit', (e) => {
